@@ -1,3 +1,8 @@
+# ポテンシャル法
+障害物を避けながら、指定されたゴール地点に到達する軌道を決定するために用いられる手法の１つ。
+
+障害物、ゴール、それぞれが持つポテンシャルによって場を重み付けし、勾配の発生した空間を移動させることで軌道を決定する。
+
 <img src="https://latex.codecogs.com/svg.latex?P_o(x,y,z)=\frac{1}{\sqrt{(x-x_o)^2&plus;(y-y_o)^2&plus;(z-z_o)^2}}" /><br />
 
 <img src="https://latex.codecogs.com/svg.latex?P_d(x,y,z)=-\frac{1}{\sqrt{(x-x_d)^2&plus;(y-y_d)^2&plus;(z-z_d)^2}}" /><br />
