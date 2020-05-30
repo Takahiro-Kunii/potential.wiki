@@ -1,13 +1,77 @@
 # ポテンシャル法
 障害物を避けながら、指定されたゴール地点に到達する軌道を決定するために用いられる手法の１つ。
 
-障害物、ゴール、それぞれが持つポテンシャルによって場を重み付けし、勾配の発生した空間を移動させることで軌道を決定する。
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/potential-method.png?raw=true)
+
+## 考え方
+ポテンシャル法は、2次元でも3次元でも利用可能。考え方は同じなのでここでは2次元で説明する。<br />
+まずは、ゴールに近づくほど負の値が強くなる場を考え、この中にスタート地点が置かれていると考える。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/goal.png?raw=true)
+
+ここで、スタート地点から、y軸と並行、正方向にdだけ移動した地点Py、同じくx軸並行、正方向にdだけ移動した地点Pxを考える。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/grad.png?raw=true)
+
+それぞれの地点での、ゴールからの距離で作り出される値が
+```
+スタート：-1
+Py：-0.5
+Px：-2.2
+```
+だとすると、Py、Pxに進む間の値の増減（これを勾配と呼ぶ）は
+```
+スタート　→ Py：(-0.5 - (-1)) / d = 0.5/d
+スタート　→ Px：(-2.2 - (-1)) / d = -1.2/d
+```
+となる。<br />
+そして、この2つの値を使って、それぞれ、y軸と並行なベクトル、x軸と並行なベクトルとし、その2つを合成することでスタート地点からの移動ベクトルを作成する。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/direction.png?raw=true)
+
+注意）負の値が大きくなる方向（ゴールの方向）に進みたいので、移動ベクトルとしては値の逆数を使う。<br />
+
+あとは、この移動ベクトルにしたがって、少し移動しては、同じことをして新しい移動ベクトルを計算、これを繰り返すことでゴールに到達する軌道が完成する。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/step.png?raw=true)
+
+### 障害物の追加
+障害物を加える場合もやることは同じ。<br />
+ただし、障害物の場合は、障害物に近づくほど正の値が大きくなるとする。<br/>
+そうすることで、障害物からは反発力が得られることになる。<br />
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/obstruct.png?raw=true)
+
+障害物を考慮してスタート地点、Py、Px地点の値を計算し、同じ方法で移動ベクトルを決定していく。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/grad-2.png?raw=true)
+
+どのようにゴール、障害物を考慮して値を決定するかで、作成される経路が変わってくる。
+### ポテンシャル関数
+このような、スタート地点、Py、Px地点といった指定された位置の値を計算する関数をポテンシャル関数と呼ぶ。
+
+以下は、4つの障害物とゴールを組み合わせ、xz平面を移動平面とし、場所ごとのポテンシャル関数値をy値に反映させた3D画像となる。
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/visual.png?raw=true)
+
+### ポテンシャル関数の例
+ポテンシャル関数をどのように作るかは自由。以下は単純な例をあげる。
+
+以下は任意の3次元位置（X, Y, Z）での、障害物(Xo, Yo, Zo)側からの影響値の計算例<br />
 
 <img src="https://latex.codecogs.com/svg.latex?P_o(x,y,z)=\frac{1}{\sqrt{(x-x_o)^2&plus;(y-y_o)^2&plus;(z-z_o)^2}}" /><br />
 
-<img src="https://latex.codecogs.com/svg.latex?P_d(x,y,z)=-\frac{1}{\sqrt{(x-x_d)^2&plus;(y-y_d)^2&plus;(z-z_d)^2}}" /><br />
+同じくゴール側からの影響値の計算例<br />
 
-<img src="https://latex.codecogs.com/svg.latex?P(x,y,z)=(\sum_{o}w_oP_o)&plus;w_dP_d" /><br />
+<img src="https://latex.codecogs.com/svg.latex?P_g(x,y,z)=-\frac{1}{\sqrt{(x-x_g)^2&plus;(y-y_g)^2&plus;(z-z_g)^2}}" /><br />
+
+これらゴール、障害物からの影響値を合成して任意の3次元位置（X, Y, Z）での値とするのがポテンシャル関数<br />
+
+<img src="https://latex.codecogs.com/svg.latex?P(x,y,z)=(\sum_{o}w_oP_o)&plus;w_gP_g" /><br />
+
+注意）Wo、Wgはどのくらいの影響度にするかの係数。通常ゴール側が大きめの値になる。
+
+## 勾配
 
 <img src="https://latex.codecogs.com/svg.latex?\mathrm{grad}P(x,y,z)=\left[&space;\frac{\partial&space;P}{\partial&space;x},\frac{\partial&space;P}{\partial&space;y},\frac{\partial&space;P}{\partial&space;z}&space;\right&space;]" /><br />
 
