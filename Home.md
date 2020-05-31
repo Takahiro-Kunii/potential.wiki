@@ -86,14 +86,15 @@ Px：-2.2
 と書く場合もある。
 
 ## ナブラ
-ナブラはベクトルの各要素に対し偏微分を行うという記号。
+ナブラはベクトルの各要素に対し偏微分を行うという記号。位置(x, y, z)を位置ベクトルと考える。
 * [ナブラ](https://ja.wikipedia.org/wiki/ナブラ)
 
-また、位置(x, y, z)を位置ベクトルuとして
+位置(x, y, z)を位置ベクトルuとしたり、シグマ記号を使い
 
 <img src="https://latex.codecogs.com/svg.latex?\nabla&space;P\vec{u}=\sum_{i=1}^n&space;\frac{\partial&space;P}{\partial&space;x_i}\hat{e}^{i}" /><br />
 
 と書くものもあるが、意味は同じ。<br/>
+
 同じように、先のPo関数を次のように、位置(x, y, z)を位置ベクトルu、障害物の位置(Xo, Yo, Zo)を位置ベクトルoとして書く場合もある。
 
 <img src="https://latex.codecogs.com/svg.latex?P_o(\vec{u})=\frac&space;{1}{\left&space;\|&space;\vec{u}-\vec{o}&space;\right&space;\|}" /><br />
