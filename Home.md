@@ -79,11 +79,17 @@ Px：-2.2
 
 <img src="https://latex.codecogs.com/svg.latex?\mathrm{grad}P(x,y,z)=\left[&space;\frac{\partial&space;P}{\partial&space;x},\frac{\partial&space;P}{\partial&space;y},\frac{\partial&space;P}{\partial&space;z}&space;\right&space;]" /><br />
 
-別の書き方として
+別の書き方として∇（ナブラ）を使い
 
 <img src="https://latex.codecogs.com/svg.latex?\nabla&space;P(x,y,z)=\frac{\partial&space;P}{\partial&space;x}\hat{x}&plus;\frac{\partial&space;P}{\partial&space;y}\hat{y}&plus;\frac{\partial&space;P}{\partial&space;z}\hat{z}"  /><br />
 
-や位置(x, y, z)を位置ベクトルuとして
+と書く場合もある。
+
+## ナブラ
+ナブラはベクトルの各要素に対し偏微分を行うという記号。
+* [ナブラ](https://ja.wikipedia.org/wiki/ナブラ)
+
+また、位置(x, y, z)を位置ベクトルuとして
 
 <img src="https://latex.codecogs.com/svg.latex?\nabla&space;P\vec{u}=\sum_{i=1}^n&space;\frac{\partial&space;P}{\partial&space;x_i}\hat{e}^{i}" /><br />
 
