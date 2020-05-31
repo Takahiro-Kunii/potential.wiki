@@ -52,7 +52,7 @@ Px：-2.2
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/grad-2.png?raw=true)
 
 ポテンシャル関数をどのように作るかは自由。<br/>
-例えば任意の3次元位置（X, Y, Z）での、障害物(Xo, Yo, Zo)側からの影響を考えるなら、次のような式が思いつく。<br />
+例えば任意の3次元位置（X, Y, Z）での、障害物の位置(Xo, Yo, Zo)側からの影響を考えるなら、次のような式が思いつく。<br />
 
 <img src="https://latex.codecogs.com/svg.latex?P_o(x,y,z)=\frac{1}{\sqrt{(x-x_o)^2&plus;(y-y_o)^2&plus;(z-z_o)^2}}" /><br />
 
@@ -83,17 +83,15 @@ Px：-2.2
 
 <img src="https://latex.codecogs.com/svg.latex?\nabla&space;P(x,y,z)=\frac{\partial&space;P}{\partial&space;x}\hat{x}&plus;\frac{\partial&space;P}{\partial&space;y}\hat{y}&plus;\frac{\partial&space;P}{\partial&space;z}\hat{z}"  /><br />
 
-や
+や位置(x, y, z)を位置ベクトルuとして
 
 <img src="https://latex.codecogs.com/svg.latex?\nabla&space;P\vec{u}=\sum_{i=1}^n&space;\frac{\partial&space;P}{\partial&space;x_i}\hat{e}^{i}" /><br />
 
-注意）uは要素が(x, y, z)のベクトル<br/>
-というものもあるが、意味は同じ。<br/>
-同じように、先のPo関数を次のように位置ベクトルと使って書く場合もある。
+と書くものもあるが、意味は同じ。<br/>
+同じように、先のPo関数を次のように、位置(x, y, z)を位置ベクトルu、障害物の位置(Xo, Yo, Zo)を位置ベクトルoとして書く場合もある。
 
 <img src="https://latex.codecogs.com/svg.latex?P_o(\vec{u})=\frac&space;{1}{\left&space;\|&space;\vec{u}-\vec{o}&space;\right&space;\|}" /><br />
 
-注意）uは要素が(x, y, z)の位置ベクトル、oは要素が(Xo, Yo, Zo)の位置ベクトル
 ### ノルム
 || ||はノルム記号。ノルムの定義は複雑だが、ここではベクトルの大きさという意味で使用。単純に絶対値の記号| |を使う場合もある。以下はベクトルuの大きさを示す。
 
