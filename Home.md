@@ -1,5 +1,5 @@
 # ポテンシャル法
-障害物を避けながら、指定されたゴール地点に到達する軌道を決定するために用いられる手法の１つ。
+障害物を避けながら、指定されたゴール地点に到達するために用いられる手法の１つ。
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/potential-method.png?raw=true)
 
@@ -13,19 +13,22 @@
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/grad.png?raw=true)
 
-それぞれの地点での、ゴールからの距離で作り出される値が
+仮に、それぞれの地点の、ゴールからの距離で作り出される値が、それぞれ
 ```
 スタート：-1
 Py：-0.5
 Px：-2.2
 ```
-だとすると、Py、Pxに進む間の値の増減（これを勾配と呼ぶ）は
+
+![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/potential-at.png?raw=true)
+
+だとすると、スタート地点からPy、Px地点それぞれにdだけ進む間の値の増減は
 ```
 スタート　→ Py：(-0.5 - (-1)) / d = 0.5/d
 スタート　→ Px：(-2.2 - (-1)) / d = -1.2/d
 ```
 となる。<br />
-そして、この2つの値を使って、それぞれ、y軸と並行なベクトル、x軸と並行なベクトルとし、その2つを合成することでスタート地点からの移動ベクトルを作成する。
+この2つの値それぞれを、y軸と並行なベクトル、x軸と並行なベクトルの大きさとし、その2つを合成することでスタート地点からの移動ベクトルを作成する。
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/direction.png?raw=true)
 
@@ -43,13 +46,12 @@ Px：-2.2
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/obstruct.png?raw=true)
 
 障害物を考慮してスタート地点、Py、Px地点の値を計算し、同じ方法で移動ベクトルを決定していく。
+### ポテンシャル関数
+スタート地点、Py、Px地点といった指定された位置の値を計算する関数をポテンシャル関数と呼ぶ。
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/grad-2.png?raw=true)
 
-どのようにゴール、障害物を考慮して値を決定するかで、作成される経路が変わってくる。
-### ポテンシャル関数
-このような、スタート地点、Py、Px地点といった指定された位置の値を計算する関数をポテンシャル関数と呼ぶ。
-
+このポテンシャル関数で、どのようにゴール、障害物を考慮して値を決定するかで、作成される経路が変わってくる。<br/>
 以下は、4つの障害物とゴールを組み合わせ、xz平面を移動平面とし、場所ごとのポテンシャル関数値をy値に反映させた3D画像となる。
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/visual.png?raw=true)
