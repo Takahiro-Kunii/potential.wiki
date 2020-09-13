@@ -3,6 +3,8 @@
 
 ![](https://github.com/Takahiro-Kunii/potential/blob/master/doc/potential-method.png?raw=true)
 
+参照した技術論文→[ポテンシャル法によるロボット製品の障害物回避技術の開発](https://www.mhi.co.jp/technology/review/pdf/511/511040.pdf)
+
 ## 考え方
 ポテンシャル法は、2次元でも3次元でも利用可能。考え方は同じなのでここでは2次元で説明する。<br />
 まずは、ゴールに近づくほど負の値が強くなる場を考え、この中にスタート地点が置かれていると考える。
